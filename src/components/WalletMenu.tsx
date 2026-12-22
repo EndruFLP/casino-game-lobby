@@ -58,7 +58,7 @@ function WalletMenu() {
 				<span className={`wallet-icon wallet-icon--${selectedWallet.id}`}>
 					<SelectedIcon size={16} />
 				</span>
-				<span>{formatUsd(selectedWallet.balance)}</span>
+				<span className="wallet-balance">{formatUsd(selectedWallet.balance)}</span>
 				<ChevronDown size={12} className={isOpen ? 'wallet-chevron wallet-chevron--open' : 'wallet-chevron'} />
 			</button>
 

@@ -198,3 +198,18 @@
 .cash-modal-submit:active {
 	transform: translateY(0) scale(0.98);
 }
+
+@media (max-width: 520px), (max-height: 560px) {
+	.cash-modal-backdrop {
+		padding: 10px;
+		align-items: end;
+	}
+
+	.cash-modal {
+		width: min(440px, 100%);
+		min-height: 0;
+		max-height: calc(100dvh - 20px);
+		padding: 18px 16px 16px;
+		overflow: auto;
+	}
+}

@@ -55,6 +55,20 @@
 	transform: scale(0.92);
 }
 
+@media (max-width: 520px), (max-height: 560px) {
+	.notification-modal-backdrop {
+		padding: 10px;
+	}
+
+	.notification-modal {
+		width: min(620px, 100%);
+		min-height: 0;
+		max-height: calc(100dvh - 20px);
+		padding: 20px 16px 16px;
+		overflow: auto;
+	}
+}
+
 .notification-modal time {
 	display: block;
 	width: fit-content;

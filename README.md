@@ -1,75 +1,44 @@
-# React + TypeScript + Vite
+# EndruBet
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Lobby de cazino fictiv, construit cu React, TypeScript și Vite. Aplicația nu este terminată: arată structura unui lobby real și câteva interacțiuni mock.
 
-Currently, two official plugins are available:
+## Ce face acum
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Afișează un catalog de jocuri încărcat din API, cu imagine, nume și provider.
+- Are secțiunile Casino, Sports și Live Casino. Catalogul cu jocuri este activ pe Casino.
+- Include sidebar cu navigare vizuală, căutare și categorii de slots. Unele butoane sunt încă decorative.
+- Are portofel mock cu mai multe crypto, plus ferestre pentru Withdraw și Deposit.
+- Afișează notificări, le marchează ca citite și deschide detaliul într-un modal.
+- Are un timer real pentru Claim Bonus.
+- Layout-ul se adaptează pe desktop, mobil portrait și mobil landscape. Pe ecrane înguste, meniul se deschide peste catalog.
 
-## React Compiler
+## Capturi
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Desktop
 
-## Expanding the ESLint configuration
+![EndruBet pe desktop](docs/screenshots/desktop.png)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Mobil portrait
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+![EndruBet pe mobil portrait](docs/screenshots/mobile-portrait.png)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+![Meniul lateral pe mobil portrait](docs/screenshots/mobile-portrait-menu.png)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Mobil landscape
 
+![EndruBet pe mobil landscape](docs/screenshots/mobile-landscape.png)
+
+## Pornire
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Deschide `http://localhost:5173/`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+În development, jocurile vin prin proxy-ul din `vite.config.ts`. Fără acest proxy, browserul blochează cererea către API.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Ce urmează
 
-```
+Căutare, favorite, pagina unui joc, filtre și persistență în `localStorage`.

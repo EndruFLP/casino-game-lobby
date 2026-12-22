@@ -13,7 +13,7 @@
 	box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 	z-index: 120;
 
-	width: 252px;
+	width: min(252px, calc(100vw - 16px));
 	padding: 10px;
 	border-radius: 12px;
 	animation: wallet-open 160ms ease-out;

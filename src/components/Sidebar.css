@@ -15,9 +15,13 @@
 	margin-left: 0;
 }
 
+.sidebar-shell {
+	height: 100%;
+}
+
 .sidebar {
 	width: var(--sidebar-width);
-	height: calc(100vh - 72px);
+	height: 100%;
 	padding: 12px;
 	overflow-x: hidden;
 	overflow-y: auto;
@@ -297,4 +301,44 @@
 
 .buy-crypto-button:active {
 	transform: translateY(0) scale(0.98);
+}
+
+@media (max-width: 960px) {
+	.sidebar-shell {
+		--sidebar-width: min(280px, 86vw);
+		position: fixed;
+		top: var(--app-header-height);
+		left: 0;
+		z-index: 220;
+		height: calc(100dvh - var(--app-header-height));
+		margin-left: 0;
+		width: var(--sidebar-width);
+	}
+
+	.sidebar-shell--closed {
+		width: 0;
+		margin-left: 0;
+	}
+
+	.sidebar {
+		height: 100%;
+	}
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+	.sidebar-shell {
+		--sidebar-width: min(250px, 42vw);
+	}
+
+	.sidebar {
+		padding: 8px;
+	}
+
+	.shortcut-card {
+		aspect-ratio: 16 / 10;
+	}
+
+	.sidebar-nav-item {
+		height: 30px;
+	}
 }

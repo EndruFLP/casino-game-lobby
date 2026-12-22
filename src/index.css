@@ -1,16 +1,48 @@
+:root {
+	--app-header-height: 72px;
+}
+
 * {
 	box-sizing: border-box;
 }
 
+html,
+body,
+#root {
+	height: 100%;
+}
+
 body {
 	margin: 0;
+	overflow: hidden;
 	background: #070b14;
 	color: #ffffff;
 	font-family: system-ui, sans-serif;
+	color-scheme: dark;
+	-webkit-tap-highlight-color: transparent;
+}
+
+#root {
+	display: flex;
+	flex-direction: column;
+	min-height: 100dvh;
+	height: 100dvh;
 }
 
 h1 {
 	margin: 0;
 	font-size: 24px;
+}
+
+@media (max-width: 760px) {
+	:root {
+		--app-header-height: 104px;
+	}
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+	:root {
+		--app-header-height: 52px;
+	}
 }
 

@@ -83,12 +83,12 @@ function Header({
 
 				<button className="header-action-button withdraw-button" type="button" onClick={onOpenWithdraw}>
 					<ArrowUpFromLine size={16} />
-					Withdraw
+					<span className="header-action-label">Withdraw</span>
 				</button>
 
 				<button className="header-action-button deposit-button" type="button" onClick={onOpenDeposit}>
 					<Landmark size={16} />
-					Deposit
+					<span className="header-action-label">Deposit</span>
 				</button>
 
 				<button className="profile-button" type="button" aria-label="Open profile">

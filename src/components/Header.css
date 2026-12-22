@@ -1,8 +1,10 @@
 .header {
+	position: relative;
+	z-index: 300;
 	display: flex;
 	align-items: center;
 	gap: 12px;
-	height: 72px;
+	height: var(--app-header-height);
 	padding: 0 18px;
 	background: #10151f;
 	border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -217,15 +219,158 @@
 	object-fit: cover;
 }
 
-/* //responsivitate */
 @media (max-width: 1100px) {
 	.bonus {
 		display: none;
 	}
 }
-@media (max-width: 800px) {
+
+@media (max-width: 960px) {
+	.header {
+		gap: 8px;
+		padding: 0 10px;
+	}
+
+	.brand {
+		margin-left: 4px;
+	}
+
+	.brand-logo {
+		height: 28px;
+	}
+
 	.main-nav {
+		margin-left: 8px;
+	}
+
+	.nav-pill {
+		padding: 6px 8px;
+	}
+
+	.header-action-label {
 		display: none;
+	}
+
+	.header-action-button {
+		width: 36px;
+		height: 36px;
+		padding: 0;
+		justify-content: center;
+	}
+
+	.header-actions {
+		gap: 6px;
+	}
+}
+
+@media (max-width: 760px) {
+	.header {
+		flex-wrap: wrap;
+		align-content: center;
+		height: auto;
+		min-height: var(--app-header-height);
+		padding: 8px 8px 10px;
+		row-gap: 8px;
+		overflow: hidden;
+	}
+
+	.brand-logo {
+		height: 24px;
+		max-width: 108px;
+		object-fit: contain;
+	}
+
+	.main-nav {
+		display: flex;
+		order: 5;
+		width: 100%;
+		margin-left: 0;
+		overflow: hidden;
+	}
+
+	.nav-pill {
+		flex: 1 1 0;
+		justify-content: center;
+		min-width: 0;
+		padding: 8px 2px;
+		font-size: 11px;
+		white-space: nowrap;
+	}
+
+	.nav-pill svg {
+		flex-shrink: 0;
+	}
+
+	.header-actions {
+		margin-left: auto;
+		min-width: 0;
+	}
+
+	.wallet-balance,
+	.wallet-chevron {
+		display: none;
+	}
+
+	.wallet-selector {
+		padding: 8px;
+	}
+}
+
+@media (max-width: 380px) {
+	.nav-pill span,
+	.nav-pill {
+		font-size: 0;
+		gap: 0;
+	}
+
+	.nav-pill svg {
+		width: 16px;
+		height: 16px;
+	}
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+	.header {
+		flex-wrap: nowrap;
+		height: var(--app-header-height);
+		min-height: var(--app-header-height);
+		padding: 0 10px;
+		row-gap: 0;
+	}
+
+	.main-nav {
+		display: flex;
+		order: 0;
+		width: auto;
+		margin-left: 8px;
+		padding: 3px;
+	}
+
+	.nav-pill {
+		flex: none;
+		padding: 4px 7px;
+		font-size: 12px;
+	}
+
+	.header {
+		overflow: hidden;
+	}
+
+	.bonus,
+	.wallet-balance {
+		display: none;
+	}
+
+	.brand-logo {
+		height: 24px;
+	}
+
+	.icon-button,
+	.profile-button,
+	.header-action-button,
+	.utility-button {
+		width: 32px;
+		height: 32px;
 	}
 }
 

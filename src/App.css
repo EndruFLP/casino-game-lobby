@@ -1,12 +1,44 @@
 .app-body {
 	display: flex;
+	flex: 1;
+	min-width: 0;
+	min-height: 0;
+}
+
+.sidebar-backdrop {
+	display: none;
 }
 
 .main-content {
 	flex: 1;
 	min-width: 0;
-	height: calc(100vh - 72px);
+	min-height: 0;
+	height: auto;
 	padding: 18px 23px;
+	overflow-x: hidden;
 	overflow-y: auto;
 	background: #070b14;
+}
+
+@media (max-width: 960px) {
+	.sidebar-backdrop {
+		display: block;
+		position: fixed;
+		inset: 0;
+		z-index: 200;
+		border: 0;
+		padding: 0;
+		background: rgba(4, 8, 14, 0.55);
+		cursor: pointer;
+	}
+
+	.main-content {
+		padding: 14px 12px 18px;
+	}
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+	.main-content {
+		padding: 8px 10px 12px;
+	}
 }
